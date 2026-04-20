@@ -1,5 +1,8 @@
-age = int(input("How old are you? "))
-if age >= 18:
-    print("You are of age!")
+age = int(input("What is your age? "))
+
+if age < 0:
+    print("That must be a mistake")
+elif age < 5:
+    print("I suspect you can't write quite yet...")
 else:
-    print("You are not of age!")
+    print(f"Ok, you're {age} years old")
