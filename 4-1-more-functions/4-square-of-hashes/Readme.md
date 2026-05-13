@@ -7,6 +7,7 @@ The function should call the function line from the exercise above for the actua
 Some examples:
 
 ```py
+
 square_of_hashes(5)
 print()
 square_of_hashes(3)
