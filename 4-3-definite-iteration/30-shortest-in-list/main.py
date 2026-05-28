@@ -1,6 +1,5 @@
 def shortest(words: list[str]) -> str:
-    shortest_to_longest = sorted(words, key=len)
-    return shortest_to_longest[0]
+    return min(words, key=len)
 
 
 if __name__ == "__main__":
