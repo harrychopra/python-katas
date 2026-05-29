@@ -1,6 +1,6 @@
 def length_of_longest(words: list[str]) -> int:
-    longest_to_shortest = sorted(words, key=len, reverse=True)
-    return len(longest_to_shortest[0])
+    longest_word = max(words, key=len)
+    return len(longest_word)
 
 
 if __name__ == "__main__":
