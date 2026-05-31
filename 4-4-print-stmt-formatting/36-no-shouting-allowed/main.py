@@ -1,5 +1,5 @@
 def no_shouting(words: list[str]) -> list[str]:
-    return [w for w in words if w.isupper()]
+    return [w for w in words if not w.isupper()]
 
 
 if __name__ == "__main__":
