@@ -1,6 +1,11 @@
+# def column_correct(sudoku: list[list[int]], column_no: int) -> bool:
+#     column = [row[column_no] for row in sudoku]
+#     return all(column.count(n) <= 1 for n in range(1, 10))
+
+# Simplified solution which checks for duplicates with a set
 def column_correct(sudoku: list[list[int]], column_no: int) -> bool:
-    column = [row[column_no] for row in sudoku]
-    return all(column.count(n) <= 1 for n in range(1, 10))
+    column = [row[column_no] for row in sudoku if row[column_no] != 0]
+    return len(column) == len(set(column))
 
 
 if __name__ == "__main__":
