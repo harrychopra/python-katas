@@ -1,6 +1,16 @@
+# def block_correct(sudoku: list[list[int]], row_no: int, column_no: int) -> bool:
+#     rows = [sudoku[row_no + i][column_no : column_no + 3] for i in range(3)]
+#     block = [n for row in rows for n in row if n != 0]
+#     return len(block) == len(set(block))
+
+# single comprehension
 def block_correct(sudoku: list[list[int]], row_no: int, column_no: int) -> bool:
-    rows = [sudoku[row_no + i][column_no : column_no + 3] for i in range(3)]
-    block = [n for row in rows for n in row if n != 0]
+    block = [
+        sudoku[r][c]
+        for r in range(row_no, row_no + 3)
+        for c in range(column_no, column_no + 3)
+        if sudoku[r][c] != 0
+    ]
     return len(block) == len(set(block))
 
 
