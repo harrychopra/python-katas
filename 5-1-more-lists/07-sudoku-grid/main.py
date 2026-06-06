@@ -1,25 +1,24 @@
+def no_duplicates(values: list[int]) -> bool:
+    pruned = [n for n in values if n != 0]
+    return len(pruned) == len(set(pruned))
+
+
 def row_correct(sudoku: list[list[int]], row_no: int) -> bool:
-    row_pruned = [n for n in sudoku[row_no] if n != 0]
-    return len(row_pruned) == len(set(row_pruned))
+    return no_duplicates(sudoku[row_no])
 
 
 def column_correct(sudoku: list[list[int]], column_no: int) -> bool:
-    col_pruned = [
-        sudoku[row_no][column_no]
-        for row_no in range(len(sudoku))
-        if sudoku[row_no][column_no] != 0
-    ]
-    return len(col_pruned) == len(set(col_pruned))
+    return no_duplicates([row[column_no] for row in sudoku])
 
 
 def block_correct(sudoku: list[list[int]], row_no: int, column_no: int) -> bool:
-    block_pruned = [
-        sudoku[r][c]
-        for r in range(row_no, row_no + 3)
-        for c in range(column_no, column_no + 3)
-        if sudoku[r][c] != 0
-    ]
-    return len(block_pruned) == len(set(block_pruned))
+    return no_duplicates(
+        [
+            sudoku[r][c]
+            for r in range(row_no, row_no + 3)
+            for c in range(column_no, column_no + 3)
+        ]
+    )
 
 
 def sudoku_grid_correct(sudoku: list[list[int]]) -> bool:
