@@ -4,9 +4,12 @@ Please write a function named invert(dictionary: dict), which takes a dictionary
 
 An example of its use:
 
+```py
 s = {1: "first", 2: "second", 3: "third", 4: "fourth"}
 invert(s)
 print(s)
+```
+
 Sample output
 
 ```txt
