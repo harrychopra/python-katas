@@ -10,6 +10,7 @@ print(numbers[45])
 print(numbers[99])
 print(numbers[0])
 ```
+
 Sample output
 
 ```txt
