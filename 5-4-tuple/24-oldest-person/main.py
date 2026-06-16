@@ -11,3 +11,9 @@ if __name__ == "__main__":
     people = [p1, p2, p3, p4]
 
     print(oldest_person(people))
+
+
+# name, _ = min(people, key=lambda p: p[1]) # interpreted
+#
+# from operator import itemgetter
+# name, _ = min(people, key=itemgetter(1))  # runs in C
