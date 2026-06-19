@@ -1,3 +1,7 @@
+EXERCISES_PER_POINT = 4
+GRADE_LIMITS = [15, 18, 21, 24, 28]
+
+
 def read_students(filename: str) -> dict[int, str]:
     students: dict[int, str] = {}
     with open(filename) as f:
@@ -21,7 +25,6 @@ def read_totals(filename: str) -> dict[int, int]:
 
 
 def calculate_grade(total_point: int) -> int:
-    GRADE_LIMITS = [15, 18, 21, 24, 28]
     return sum(total_point >= limit for limit in GRADE_LIMITS)
 
 
@@ -35,7 +38,6 @@ def get_grades(total_points: dict[int, int]) -> dict[int, int]:
 def get_totals(
     exam_points: dict[int, int], exercises: dict[int, int]
 ) -> dict[int, int]:
-    EXERCISES_PER_POINT = 4
     return {
         student_id: exam_point + exercises[student_id] // EXERCISES_PER_POINT
         for student_id, exam_point in exam_points.items()
@@ -43,7 +45,7 @@ def get_totals(
 
 
 def main() -> None:
-    if False:
+    if True:
         students = read_students(input("Student information: "))
         exercises = read_totals(input("Exercises completed: "))
         exam_points = read_totals(input("Exam points: "))
@@ -55,17 +57,20 @@ def main() -> None:
     totals = get_totals(exam_points, exercises)
     grades = get_grades(totals)
 
-    print(
-        f"{'name':30}{'exec_nbr':10}{'exec_pts.':10}{'exm_pts.':10}{'tot_pts.':10}{'grade':10}"
-    )
+    ROW = "{:<30}{:<10}{:<10}{:<10}{:<10}{:<10}"
+    print(ROW.format("name", "exec_nbr", "exec_pts.", "exm_pts.", "tot_pts.", "grade"))
+
     for student_id, name in students.items():
-        tot_pts = totals[student_id]
-        exec_nbr = exercises[student_id]
-        exm_pts = exam_points[student_id]
-        exec_pts = tot_pts - exm_pts
-        grade = grades[student_id]
+        exec_pts = exercises[student_id] // EXERCISES_PER_POINT
         print(
-            f"{name:30}{exec_nbr:<10}{exec_pts:<10}{exm_pts:<10}{tot_pts:<10}{grade:<10}"
+            ROW.format(
+                name,
+                exercises[student_id],
+                exec_pts,
+                exam_points[student_id],
+                totals[student_id],
+                grades[student_id],
+            )
         )
 
 
