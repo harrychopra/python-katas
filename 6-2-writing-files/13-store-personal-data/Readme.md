@@ -8,7 +8,7 @@ The tuple contains the following elements:
 - Age (integer)
 - Height (float)
 
-This should be processed and written into the file people.csv. The file may already contain some data; the new entry goes to the end of the file. The data should be written in the format
+This should be processed and written into the file `people.csv`. The file may already contain some data; the new entry goes to the end of the file. The data should be written in the format
 
 `name;age;height`
 
