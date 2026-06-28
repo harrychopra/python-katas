@@ -2,10 +2,11 @@ def read_input(msg: str, min_value: int, max_value: int) -> int:
     while True:
         try:
             number = int(input(msg))
-            if number >= min_value and number <= max_value:
-                return number
         except ValueError:
             pass
+        else:
+            if number >= min_value and number <= max_value:
+                return number
         print(f"You must type in an integer between {min_value} and {max_value}")
 
 
