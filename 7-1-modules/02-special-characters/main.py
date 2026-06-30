@@ -1,10 +1,10 @@
 import string
 
+LETTERS = frozenset(string.ascii_letters)
+PUNCTUATION = frozenset(string.punctuation)
+
 
 def separate_characters(my_string: str) -> tuple[str, str, str]:
-    LETTERS = frozenset(string.ascii_letters)
-    PUNCTUATION = frozenset(string.punctuation)
-
     letters: list[str] = []
     punctuation: list[str] = []
     other: list[str] = []
