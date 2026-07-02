@@ -2,8 +2,7 @@ from random import sample
 
 
 def lottery_numbers(amount: int, lower: int, upper: int) -> list[int]:
-    number_pool = list(range(lower, upper + 1))
-    return sorted(sample(number_pool, amount))
+    return sorted(sample(range(lower, upper + 1), amount))
 
 
 if __name__ == "__main__":
