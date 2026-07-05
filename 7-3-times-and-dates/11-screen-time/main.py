@@ -18,8 +18,7 @@ def write_report(
         f.write(f"Total minutes: {total_mins}\n")
         f.write(f"Average minutes: {avg_mins_pd:.1f}\n")
         f.writelines(
-            f"{format_date(dt)}: {'/'.join(str(mn) for mn in mns)}\n"
-            for dt, mns in screen_time
+            f"{format_date(dt)}: {'/'.join(map(str, mns))}\n" for dt, mns in screen_time
         )
 
 
@@ -27,7 +26,7 @@ def main() -> None:
     filename = input("Filename: ")
     start_date_str = input("Starting date: ")
     days = int(input("How many days: "))
-    print("Please type in screen time in minutes on each day (TV computer mobile): ")
+    print("Please type in screen time in minutes on each day (TV computer mobile):")
 
     d, m, y = map(int, start_date_str.split("."))
     start_date = date(y, m, d)
