@@ -44,6 +44,7 @@ Sample output
     'hours_average': 27,
     'exercises': 4988,
     'exercises_average': 22
+
 }
 ```
 
