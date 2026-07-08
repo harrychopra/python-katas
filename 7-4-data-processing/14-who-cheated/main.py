@@ -1,42 +1,32 @@
 import csv
-from datetime import datetime, timedelta
+from datetime import timedelta
 
-START_TIMES_FILE = "start_times.csv"
-SUBMISSION_TIMES_FILE = "submissions.csv"
+STARTED_FILE = "start_times.csv"
+SUBMISSIONS_FILE = "submissions.csv"
 ALLOWED_TIME = timedelta(hours=3)
 
 
-def to_time(t: str) -> datetime:
+def to_time(t: str) -> timedelta:
     hh, mm = t.split(":")
-    return datetime(1970, 1, 1, int(hh), int(mm))
+    return timedelta(hours=int(hh), minutes=int(mm))
 
 
-def read_times(filename: str) -> list[tuple[str, datetime]]:
+def read_times(filename: str) -> list[tuple[str, timedelta]]:
     with open(filename, encoding="utf-8") as f:
         return [(line[0], to_time(line[-1])) for line in csv.reader(f, delimiter=";")]
 
 
-def has_cheated(
-    s_name: str,
-    start_time: datetime,
-    sub_times: list[tuple[str, datetime]],
-) -> bool:
-    _, sub_time = max(
-        ((name, sub_time) for name, sub_time in sub_times if s_name == name),
-        key=lambda pair: pair[1],
-    )
-    return sub_time - start_time > ALLOWED_TIME
-
-
 def cheaters() -> list[str]:
-    start_times = read_times(START_TIMES_FILE)
-    submission_times = read_times(SUBMISSION_TIMES_FILE)
+    start_times = read_times(STARTED_FILE)
+    started = dict(start_times)
 
-    return [
+    late = {
         name
-        for name, start_time in start_times
-        if has_cheated(name, start_time, submission_times)
-    ]
+        for name, handed_in in read_times(SUBMISSIONS_FILE)
+        if handed_in - started[name] > ALLOWED_TIME
+    }
+
+    return [name for name, _ in start_times if name in late]
 
 
 if __name__ == "__main__":
