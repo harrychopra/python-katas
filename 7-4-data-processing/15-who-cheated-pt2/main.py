@@ -11,38 +11,42 @@ def to_time(time_str: str) -> timedelta:
     return timedelta(hours=int(hh), minutes=int(mm))
 
 
-def read_times(filename: str) -> list[tuple[str, timedelta]]:
-    with open(filename, encoding="utf-8") as f:
-        return [(row[0], to_time(row[-1])) for row in csv.reader(f, delimiter=";")]
+def read_start_times() -> dict[str, timedelta]:
+    with open(STARTED_FILE, encoding="utf-8") as f:
+        return {name: to_time(start) for name, start in csv.reader(f, delimiter=";")}
 
 
-def cheaters() -> list[str]:
-    start_times = read_times(STARTED_FILE)
-    started = dict(start_times)
-
-    late = {
-        name
-        for name, handed_in in read_times(SUBMISSIONS_FILE)
-        if handed_in - started[name] > TIME_LIMIT
-    }
-    return [name for name, _ in start_times if name in late]
+def read_submissions() -> list[tuple[str, int, int, timedelta]]:
+    with open(SUBMISSIONS_FILE, encoding="utf-8") as f:
+        return [
+            (name, int(task), int(points), to_time(handed_in))
+            for name, task, points, handed_in in csv.reader(f, delimiter=";")
+        ]
 
 
 def final_points() -> dict[str, int]:
-    start_times = read_times(STARTED_FILE)
-    started = dict(start_times)
+    started = read_start_times()
 
-    all_points: dict[str, list[int]] = {}
-    with open(SUBMISSIONS_FILE, encoding="utf-8") as f:
-        for row in csv.reader(f, delimiter=";"):
-            name, task, points, handed_in = row
-            if to_time(handed_in) - started[name] > TIME_LIMIT:
-                continue
-            all_points.setdefault(name, [0 for _ in range(8)])
-            all_points[name][int(task) - 1] = max(
-                int(points), all_points[name][int(task) - 1]
-            )
-    return {name: sum(points) for name, points in all_points.items()}
+    best: dict[tuple[str, int], int] = {}
+    for name, task, points, handed_in in read_submissions():
+        if handed_in - started[name] <= TIME_LIMIT:
+            key = name, task
+            best[key] = max(points, best.get(key, 0))
+
+    totals: dict[str, int] = {}
+    for (name, _), points in best.items():
+        totals[name] = points + totals.get(name, 0)
+    return totals
+
+
+def cheaters() -> list[str]:
+    started = read_start_times()
+    late = {
+        name
+        for name, _, _, handed_in in read_submissions()
+        if handed_in - started[name] > TIME_LIMIT
+    }
+    return [name for name in started if name in late]
 
 
 if __name__ == "__main__":
