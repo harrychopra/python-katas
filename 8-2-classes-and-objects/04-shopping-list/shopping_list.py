@@ -5,8 +5,8 @@ class ShoppingList:
     def number_of_items(self) -> int:
         return len(self.products)
 
-    def add(self, product: str, number: int) -> None:
-        self.products.append((product, number))
+    def add(self, product: str, qty: int) -> None:
+        self.products.append((product, qty))
 
     def item(self, n: int) -> str:
         return self.products[n - 1][0]
@@ -15,11 +15,8 @@ class ShoppingList:
         return self.products[n - 1][1]
 
 
-# -------------------------
-# Write your solution here:
-# -------------------------
 def total_units(my_list: ShoppingList) -> int:
-    return sum(count for _, count in my_list.products)
+    return sum(qty for _, qty in my_list.products)
 
 
 if __name__ == "__main__":
