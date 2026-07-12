@@ -1,7 +1,5 @@
 # Shopping list
 
-The exercise template contains a pre-defined `ShoppingList` class, which can be used to model a shopping list. Your task is to add a method to the class definition. You do not need to change any methods already defined.
-
 Assuming we have a `ShoppingList` object referenced in a variable named `shopping_list`, the object can be handled with the following methods:
 
 ```py
@@ -20,5 +18,26 @@ Bananas
 4
 Milk
 1
+
+```
+
+Please write a function named `total_units(my_list: ShoppingList)`, which takes a `ShoppingList` type object as its argument. The function should calculate the total number of units listed, and return the value.
+
+You can use the following code to test your function:
+
+```py
+if __name__ == "__main__":
+    my_list = ShoppingList()
+    my_list.add("bananas", 10)
+    my_list.add("apples", 5)
+    my_list.add("pineapple", 1)
+
+    print(total_units(my_list))
+```
+
+Sample output
+
+```txt
+16
 
 ```
