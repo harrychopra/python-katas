@@ -1,0 +1,21 @@
+# Book
+
+Please write a class named `Book` with the attributes `name`, `author`, `genre` and `year`, along with a `constructor` which assigns initial values to these attributes.
+
+Your class should work like this:
+
+```py
+python = Book("Fluent Python", "Luciano Ramalho", "programming", 2015)
+everest = Book("High Adventure", "Edmund Hillary", "autobiography", 1956)
+
+print(f"{python.author}: {python.name} ({python.year})")
+print(f"The genre of the book {everest.name} is {everest.genre}")
+```
+
+Sample output
+
+```txt
+Luciano Ramalho: Fluent Python (2015)
+The genre of the book High Adventure is autobiography
+
+```
