@@ -19,15 +19,16 @@ class Series:
 
     @override
     def __str__(self) -> str:
+        rating_str = (
+            f"{len(self.ratings)} ratings, average {self.average_rating():.1f} points"
+            if len(self.ratings) > 0
+            else "no ratings"
+        )
         return (
             f"{self.title} ({self.seasons} "
             + f"{'seasons' if self.seasons > 1 else 'season'})\n"
             + f"genres: {', '.join(self.genres)}\n"
-            + f"{
-                f'{len(self.ratings)} ratings, average {self.average_rating():.1f} points'
-                if len(self.ratings) > 0
-                else 'no ratings'
-            }"
+            + rating_str
         )
 
 
